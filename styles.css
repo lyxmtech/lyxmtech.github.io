@@ -335,21 +335,32 @@ footer {
     color: var(--primary-color);
 }
 
-.about-content {
-    display: grid;
-    grid-template-columns: 1fr 400px;
-    gap: 3rem;
-    align-items: start;
+.about-intro {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 3rem;
 }
 
-.about-text p {
+.about-intro h2 {
+    margin-bottom: 1rem;
+}
+
+.about-lead {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.about-text-block {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-text-block p {
     margin-bottom: 1.5rem;
     font-size: 1.1rem;
     color: var(--text-dark);
-}
-
-.about-text p:last-child {
-    margin-bottom: 0;
 }
 
 .about-stats {
@@ -563,17 +574,213 @@ header {
     margin-right: auto;
 }
 
-/* Products Page */
+/* ========================================
+   Design Tokens – Extended
+   ======================================== */
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --accent-gradient: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    --hero-gradient: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+    --mesh-glow: rgba(42, 157, 143, 0.15);
+    --focus-ring: 0 0 0 3px rgba(42, 157, 143, 0.4);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   Animations
+   ======================================== */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(42, 157, 143, 0.4); }
+    50% { box-shadow: 0 0 0 10px rgba(42, 157, 143, 0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* ========================================
+   Utility Classes
+   ======================================== */
+.fade-in-up {
+    animation: fadeInUp 0.7s ease forwards;
+}
+
+.fade-in-up.delay-1 { animation-delay: 0.1s; opacity: 0; }
+.fade-in-up.delay-2 { animation-delay: 0.2s; opacity: 0; }
+.fade-in-up.delay-3 { animation-delay: 0.3s; opacity: 0; }
+.fade-in-up.delay-4 { animation-delay: 0.4s; opacity: 0; }
+.fade-in-up.delay-5 { animation-delay: 0.5s; opacity: 0; }
+
+.card-glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--glass-border);
+}
+
+.bg-android { background-color: var(--android); }
+.bg-dicom { background-color: var(--dicom); }
+.bg-quats { background-color: var(--quats); }
+
+.text-gradient {
+    background: var(--accent-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.btn-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-glow::after {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: var(--accent-gradient);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    z-index: -1;
+    border-radius: inherit;
+}
+
+.btn-glow:hover::after {
+    opacity: 1;
+}
+
+.mesh-glow {
+    position: relative;
+    overflow: hidden;
+}
+
+.mesh-glow::before {
+    content: "";
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, var(--mesh-glow) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.mesh-glow:hover::before {
+    opacity: 1;
+}
+
+/* Focus visible for keyboard navigation */
+a:focus-visible, button:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+    border-radius: 4px;
+}
+
+/* ========================================
+   Products Page – Enhanced
+   ======================================== */
 .products-page {padding:5rem 1.5rem;background:var(--bg-light)}
 .products-page h2{text-align:center;font-size:2.5rem;margin-bottom:1rem;color:var(--primary-color)}
 .products-grid{display:flex;flex-direction:column;gap:2rem}
-.product-card{background:var(--white);padding:2rem 1.5rem;border-radius:var(--border-radius);border:1px solid var(--border-color);box-shadow:var(--shadow);transition:var(--transition);display:flex;flex-direction:column}
-.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--secondary-color)}
+.product-card{
+    background:var(--white);
+    padding:2rem 1.5rem;
+    border-radius:var(--border-radius);
+    border:1px solid var(--border-color);
+    box-shadow:var(--shadow);
+    transition:var(--transition);
+    display:flex;
+    flex-direction:column;
+    position: relative;
+    overflow: hidden;
+}
+.product-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent-gradient);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+}
+.product-card:hover{
+    transform:translateY(-6px);
+    box-shadow:var(--shadow-lg);
+    border-color:var(--secondary-color);
+}
+.product-card:hover::before {
+    transform: scaleX(1);
+}
 .product-badge{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--secondary-color);font-weight:600;margin-bottom:0.75rem}
 .product-status{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:#e9c46a;font-weight:600;background:rgba(233,196,106,0.1);padding:0.25rem 0.75rem;border-radius:4px;border:1px solid #e9c46a;display:inline-block;margin-bottom:0.75rem}
 .product-card h3{font-size:1.25rem;margin-bottom:1rem;color:var(--primary-color)}
 .product-card p{color:var(--text-light);line-height:1.7;margin-bottom:1rem}
 .product-image{text-align:center;margin-bottom:1rem}
-.product-image img{max-width:300px;height:auto;border-radius:var(--border-radius);border:1px solid var(--border-color);box-shadow:var(--shadow)}
+.product-image img{max-width:300px;height:auto;border-radius:var(--border-radius);border:1px solid var(--border-color);box-shadow:var(--shadow);transition:transform 0.3s ease}
+.product-card:hover .product-image img { transform: scale(1.03); }
 .product-features{list-style:disc;padding-left:1.25rem;margin:0 0 1.5rem;color:var(--text-dark)}
 .product-features li{margin-bottom:0.5rem;font-size:0.95rem}
+
+/* Placeholder for cards without images */
+.product-placeholder {
+    width: 100%;
+    height: 200px;
+    border-radius: var(--border-radius);
+    background: linear-gradient(135deg, var(--bg-light), var(--bg-gray));
+    border: 1px dashed var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+/* Diagram wrapper – responsive SVG container */
+.diagram-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--border-color);
+    background: var(--bg-white);
+}
+
+.diagram svg {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ========================================
+   Solutions Section – Utility Classes
+   ======================================== */
+.solution-card {
+    position: relative;
+    overflow: hidden;
+}
+.solution-card:hover::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 4px;
+    background: var(--accent-gradient);
+}
+
+/* Print styles */
+@media print {
+    header, footer, .nav-toggle, .btn { display: none !important; }
+    body { background: white !important; color: black !important; }
+    .product-card, .solution-card { break-inside: avoid; box-shadow: none !important; border: 1px solid #000 !important; }
+}
