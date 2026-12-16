@@ -506,3 +506,71 @@ header {
     border-radius: 2px;
     transition: var(--transition);
 }
+/* Solutions Section */
+.solutions {padding:5rem 1.5rem;background:#fff}
+.solutions .container{max-width:1200px;margin:0 auto;padding:0 1.5rem}
+.solutions h2{text-align:center;font-size:2.5rem;margin-bottom:3rem;color:#1e3a5f}
+.solutions-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem}
+.solution-card{background:#fff;padding:2rem 1.5rem;border-radius:8px;border:1px solid #cbd5e0;box-shadow:0 4px 6px rgba(0,0,0,0.1);transition:all .3s ease;display:flex;flex-direction:column;align-items:center;text-align:center}
+.solution-card:hover{transform:translateY(-4px);box-shadow:0 10px 25px rgba(0,0,0,0.1);border-color:#2a9d8f}
+.solution-icon{font-size:2.5rem;margin-bottom:1rem;display:block;color:#1e3a5f}
+.solution-card h3{font-size:1.25rem;margin:1rem 0 0.5rem;color:#1e3a5f}
+.solution-card p{color:#6b7280;line-height:1.7;margin-top:auto}
+.solution-card ul{list-style:none;padding:0;margin:1rem 0 0}
+.solution-card li{margin-bottom:0.5rem;font-size:0.95rem}
+
+/* Solution Products – better format for multiple items */
+.solution-products {
+    width: 100%;
+    text-align: left;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.solution-products h4 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--text-light);
+    margin-bottom: 0.75rem;
+}
+
+.solution-products ul {
+    list-style: disc;
+    padding-left: 1.25rem;
+    margin: 0;
+}
+
+.solution-products li {
+    margin-bottom: 0.5rem;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    line-height: 1.5;
+}
+
+/* Make solution cards left-align text content for better readability of product lists */
+.solution-card {
+    text-align: left;
+    align-items: flex-start;
+}
+
+.solution-card .solution-icon {
+    margin-left: 0;
+    margin-right: auto;
+}
+
+/* Products Page */
+.products-page {padding:5rem 1.5rem;background:var(--bg-light)}
+.products-page h2{text-align:center;font-size:2.5rem;margin-bottom:1rem;color:var(--primary-color)}
+.products-grid{display:flex;flex-direction:column;gap:2rem}
+.product-card{background:var(--white);padding:2rem 1.5rem;border-radius:var(--border-radius);border:1px solid var(--border-color);box-shadow:var(--shadow);transition:var(--transition);display:flex;flex-direction:column}
+.product-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg);border-color:var(--secondary-color)}
+.product-badge{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:var(--secondary-color);font-weight:600;margin-bottom:0.75rem}
+.product-status{font-size:0.75rem;text-transform:uppercase;letter-spacing:1px;color:#e9c46a;font-weight:600;background:rgba(233,196,106,0.1);padding:0.25rem 0.75rem;border-radius:4px;border:1px solid #e9c46a;display:inline-block;margin-bottom:0.75rem}
+.product-card h3{font-size:1.25rem;margin-bottom:1rem;color:var(--primary-color)}
+.product-card p{color:var(--text-light);line-height:1.7;margin-bottom:1rem}
+.product-image{text-align:center;margin-bottom:1rem}
+.product-image img{max-width:300px;height:auto;border-radius:var(--border-radius);border:1px solid var(--border-color);box-shadow:var(--shadow)}
+.product-features{list-style:disc;padding-left:1.25rem;margin:0 0 1.5rem;color:var(--text-dark)}
+.product-features li{margin-bottom:0.5rem;font-size:0.95rem}

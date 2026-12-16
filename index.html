@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LYXM Technologies Inc. | Medical Imaging Software & Android Apps</title>
+    <title>LYXM Technologies Inc.</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -28,62 +28,79 @@
         <section class="hero">
             <div class="hero-content">
                 <h1>LYXM Technologies Inc.</h1>
-                <p class="tagline">Medical Imaging Software &amp; Android Applications</p>
-                <p class="subtitle">We design and develop medical imaging related applications and mobile apps for the Android environment.</p>
+                <p class="subtitle">We design and develop healthcare-related applications and mobile apps and trading solutions.</p>
                 <a href="#services" class="btn btn-primary">Our Services</a>
             </div>
         </section>
 
         <section class="about" id="about">
             <div class="container">
-                <h2>About Us</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>LYXM Technologies Inc. is a software development company specializing in medical imaging applications and Android mobile apps. We build reliable, high-performance software solutions for the healthcare and medical imaging industry.</p>
-                        <p>Our applications are designed to run completely offline, ensuring your data stays on your device and your privacy is protected. When connectivity is available, our apps may display Google Ads to support continued development.</p>
-                    </div>
-                    <div class="about-stats">
-                        <div class="stat">
-                            <div class="stat-number">100%</div>
-                            <div class="stat-label">Offline Capable</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">0</div>
-                            <div class="stat-label">User Data Collected</div>
-                        </div>
-                        <div class="stat">
-                            <div class="stat-number">Android</div>
-                            <div class="stat-label">Native Apps</div>
-                        </div>
-                    </div>
+                <!-- Centered intro -->
+                <div style="text-align:center; max-width:800px; margin:0 auto 3rem;">
+                    <h2>About Us</h2>
+                    <p style="color:var(--text-light); font-size:1.1rem; line-height:1.6;">
+                        LYXM Technologies Inc. is a software development company specializing in healthcare applications, mobile apps, and trading solutions. We build reliable, high-performance software for the healthcare and trading industry.
+                    </p>
+                </div>
+
+                <!-- Detailed text -->
+                <div class="about-text" style="max-width:800px; margin:0 auto;">
+                    <p>Our applications are designed to run completely offline, ensuring your data stays on your device and your privacy is protected. When connectivity is available, our apps may display Google Ads to support continued development.</p>
+                    <p>We focus on delivering solutions that work without constant internet access, keeping sensitive medical and financial data local and secure.</p>
                 </div>
             </div>
         </section>
 
-        <section class="services" id="services">
+        <!-- NEW: Solutions -->
+        <section class="solutions" id="services">
             <div class="container">
-                <h2>Our Services</h2>
-                <div class="services-grid">
-                    <div class="service-card">
-                        <div class="service-icon">🏥</div>
-                        <h3>Medical Imaging Software</h3>
-                        <p>Custom software solutions for medical imaging applications, designed for healthcare professionals and diagnostic workflows.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">📱</div>
-                        <h3>Android Mobile Apps</h3>
+                <h2>Our Solutions</h2>
+                <div class="solutions-grid">
+                    <!-- Android Apps Development -->
+                    <article class="solution-card" style="background: var(--android);">
+                        <div class="solution-icon">📱</div>
+                        <h3>Android Apps Development</h3>
                         <p>Native Android application development for mobile devices, optimized for performance and usability.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">🔒</div>
-                        <h3>Offline-First Applications</h3>
-                        <p>Applications that run entirely offline, keeping your data local and private without requiring an internet connection.</p>
-                    </div>
-                    <div class="service-card">
-                        <div class="service-icon">💰</div>
-                        <h3>Google Ads Integration</h3>
-                        <p>Non-intrusive Google Ads displayed when the app is online, with no user data collected or shared.</p>
-                    </div>
+                        <div class="solution-products">
+                            <h4>Products</h4>
+                            <ul>
+                                <li><a href="products.html#return-master-app">Return Master</a></li>
+                                <li><a href="products.html#Five-Stone-Chess">Five Stone Chess</a></li>
+                                <li><a href="products.html#hua-rong-dao">Hua Rong Dao</a></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Healthcare (DICOM) -->
+                    <article class="solution-card" style="background: var(--dicom);">
+                        <div class="solution-icon">🖼️</div>
+                        <h3>Healthcare Solutions</h3>
+                        <p>Custom software solutions for medical imaging applications, designed for healthcare professionals and diagnostic workflows.</p>
+                        <div class="solution-products">
+                            <h4>Products</h4>
+                            <ul>
+                                <li><a href="products.html#dicom-webviewer">Webviewer</a></li>
+                                <li><a href="products.html#dicom-api-services">DICOM API services</a></li>
+                                <li><a href="products.html#pacs-integration">PACS Integration</a></li>
+                                <li><a href="products.html#image-annotation-tool">Image Annotation Tool</a></li>
+                            </ul>
+                        </div>
+                    </article>
+
+                    <!-- Trading System -->
+                    <article class="solution-card" style="background: var(--quats);">
+                        <div class="solution-icon">💱</div>
+                        <h3>Trading System</h3>
+                        <p>Specialized quantitative trading tools for financial markets, featuring low-latency execution and offline back-testing.</p>
+                        <div class="solution-products">
+                            <h4>Products</h4>
+                            <ul>
+                                <li><a href="products.html#l2-l3-replay-auditor">L2/L3 Replay & Latency‑Decay Auditor</a></li>
+                                <li><a href="products.html#order-management-module">Order Management Module</a></li>
+                                <li><a href="products.html#risk-analytics-dashboard">Risk Analytics Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </article>
                 </div>
             </div>
         </section>
@@ -93,7 +110,6 @@
         <div class="container footer-content">
             <div class="footer-brand">
                 <a href="index.html" class="footer-logo">LYXM Technologies Inc.</a>
-                <p>Medical Imaging Software &amp; Android Applications</p>
             </div>
             <div class="footer-links">
                 <a href="index.html">Home</a>
